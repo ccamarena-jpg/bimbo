@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bimbo Field Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --br:#E30613;--brd:#b5000f;--bb:#003087;--bbm:#1a4fad;--by:#FFD100;
+  --bg:#f5f6fa;--sur:#fff;--sur2:#f0f2f8;
+  --tp:#0f1a2e;--ts:#4a5568;--tm:#8a94a8;--bor:#e2e8f0;
+  --gr:#10b981;--grb:#d1fae5;--am:#f59e0b;--amb:#fef3c7;--re:#ef4444;--reb:#fee2e2;
+  --sh1:0 1px 3px rgba(0,0,0,.08);--sh2:0 4px 16px rgba(0,0,0,.08);
+  --rad:14px;--rad2:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tp);min-height:100vh;font-size:14px}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--bb);display:flex;flex-direction:column;z-index:100;box-shadow:4px 0 20px rgba(0,48,135,.18)}
+.logo-area{padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:12px}
+.logo-img{width:72px;height:auto;display:block;border-radius:5px}
+.logo-text{display:flex;flex-direction:column}
+.logo-brand{font-family:'Sora',sans-serif;font-weight:700;font-size:18px;color:white;line-height:1}
+.logo-sub{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.nav{flex:1;padding:12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.nav-sec{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);padding:10px 8px 5px}
+.ni{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:rgba(255,255,255,.65);cursor:pointer;transition:all .15s;font-size:13px;font-weight:400;border:none;background:none;width:100%;text-align:left}
+.ni:hover{background:rgba(255,255,255,.1);color:white}
+.ni.active{background:var(--br);color:white;font-weight:500;box-shadow:0 2px 10px rgba(227,6,19,.35)}
+.ni svg{width:16px;height:16px;flex-shrink:0}
+.nbadge{margin-left:auto;background:var(--by);color:var(--bb);font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px}
+.sb-foot{padding:14px 12px;border-top:1px solid rgba(255,255,255,.1)}
+.user-pill{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.08)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--br);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0}
+.uname{font-size:12px;color:white;font-weight:500}
+.urole{font-size:10px;color:rgba(255,255,255,.45)}
+
+/* MAIN */
+.main{margin-left:240px;min-height:100vh}
+.topbar{background:white;border-bottom:1px solid var(--bor);padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--sh1)}
+.topbar-l{display:flex;flex-direction:column}
+.ptitle{font-family:'Sora',sans-serif;font-weight:600;font-size:17px}
+.psub{font-size:11px;color:var(--tm)}
+.topbar-r{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:500;cursor:pointer;border:none;transition:all .15s;font-family:inherit}
+.btn-p{background:var(--br);color:white}.btn-p:hover{background:var(--brd)}
+.btn-o{background:white;color:var(--tp);border:1px solid var(--bor)}.btn-o:hover{background:var(--sur2)}
+.nbell{width:34px;height:34px;border-radius:8px;background:var(--sur2);border:1px solid var(--bor);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.ndot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--br);border:1.5px solid white}
+.tabs{display:flex;gap:2px;padding:3px;background:var(--sur2);border-radius:9px}
+.tab{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;color:var(--tm);border:none;background:none;font-family:inherit;transition:all .15s}
+.tab.active{background:white;color:var(--tp);box-shadow:var(--sh1)}
+
+/* CONTENT */
+.content{padding:24px 28px}
+.ha{background:linear-gradient(135deg,var(--bb) 0%,var(--bbm) 100%);padding:18px 28px;display:flex;align-items:center;justify-content:space-between}
+.ha h2{font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:white}
+.ha p{font-size:12px;color:rgba(255,255,255,.65);margin-top:3px}
+.ha-chips{display:flex;gap:8px}
+.hchip{padding:4px 13px;border-radius:20px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:11.5px;border:1px solid rgba(255,255,255,.2)}
+.hchip.on{background:var(--by);color:var(--bb);font-weight:600;border-color:transparent}
+
+/* CARDS */
+.card{background:white;border-radius:var(--rad);box-shadow:var(--sh1);border:1px solid var(--bor);overflow:hidden}
+.ch{padding:16px 20px;border-bottom:1px solid var(--bor);display:flex;align-items:center;justify-content:space-between}
+.ctitle{font-family:'Sora',sans-serif;font-weight:600;font-size:14.5px}
+.csub{font-size:11px;color:var(--tm);margin-top:2px}
+.cb{padding:18px 20px}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.g3{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:18px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+
+/* KPI CARDS */
+.kc{background:white;border-radius:var(--rad);padding:18px;box-shadow:var(--sh1);border:1px solid var(--bor);position:relative;overflow:hidden}
+.ka{position:absolute;top:0;left:0;right:0;height:3px}
+.kc.gr .ka{background:var(--gr)}.kc.am .ka{background:var(--am)}.kc.re .ka{background:var(--re)}.kc.bl .ka{background:var(--bb)}.kc.bm .ka{background:var(--br)}
+.klbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tm);font-weight:500;margin-bottom:8px}
+.kval{font-family:'Sora',sans-serif;font-weight:700;font-size:26px;line-height:1;margin-bottom:7px}
+.kval.gr{color:var(--gr)}.kval.am{color:var(--am)}.kval.re{color:var(--re)}.kval.bl{color:var(--bb)}.kval.bm{color:var(--br)}
+.kmeta{display:flex;align-items:center;gap:6px}
+.kdelta{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:12px}
+.kdelta.up{background:var(--grb);color:#065f46}.kdelta.dn{background:var(--reb);color:#991b1b}.kdelta.fl{background:var(--amb);color:#92400e}
+.kper{font-size:11px;color:var(--tm)}
+
+/* TABLE */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tm);font-weight:600;padding:9px 12px;text-align:left;border-bottom:1px solid var(--bor);background:var(--sur2)}
+td{padding:11px 12px;border-bottom:1px solid var(--bor);font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafbfc}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.badge.gr{background:var(--grb);color:#065f46}.badge.am{background:var(--amb);color:#92400e}.badge.re{background:var(--reb);color:#991b1b}.badge.bl{background:#dbeafe;color:#1e40af}.badge.gy{background:#f1f5f9;color:#475569}
+
+/* PROGRESS */
+.prow{margin-bottom:12px}.prow:last-child{margin-bottom:0}
+.ph{display:flex;justify-content:space-between;margin-bottom:5px}
+.plbl{font-size:13px;font-weight:500}
+.ppct{font-size:13px;font-weight:600}
+.pt{height:7px;background:var(--sur2);border-radius:20px;overflow:hidden}
+.pf{height:100%;border-radius:20px;transition:width .6s ease}
+.pf.gr{background:var(--gr)}.pf.am{background:var(--am)}.pf.re{background:var(--re)}.pf.bl{background:var(--bb)}
+
+/* ACTIVITY */
+.alist{display:flex;flex-direction:column}
+.ai{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid var(--bor)}
+.ai:last-child{border-bottom:none}
+.aico{width:32px;height:32px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+.aico.gr{background:var(--grb)}.aico.re{background:var(--reb)}.aico.am{background:var(--amb)}.aico.bl{background:#dbeafe}
+.atxt{font-size:12.5px;color:var(--tp);line-height:1.4}
+.atxt strong{font-weight:600}
+.atime{font-size:11px;color:var(--tm);margin-top:2px}
+
+/* MAP */
+.mapbox{height:220px;background:linear-gradient(135deg,#eef2ff,#e0e7ff);border-radius:10px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(99,102,241,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.07) 1px,transparent 1px);background-size:28px 28px}
+.mdot{position:absolute;border-radius:50%}
+.mdot.gr{background:var(--gr);box-shadow:0 0 0 4px rgba(16,185,129,.2)}
+.mdot.am{background:var(--am);box-shadow:0 0 0 4px rgba(245,158,11,.2)}
+.mdot.re{background:var(--re);box-shadow:0 0 0 4px rgba(239,68,68,.2)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.mdot.pulse{animation:blink 2s ease-in-out infinite}
+.mleg{position:absolute;bottom:10px;left:10px;background:white;border-radius:7px;padding:7px 11px;font-size:11px;box-shadow:var(--sh1);border:1px solid var(--bor);display:flex;gap:10px}
+.mlegitem{display:flex;align-items:center;gap:4px;color:var(--ts)}
+.mlegdot{width:8px;height:8px;border-radius:50%}
+.mlbl{font-family:'Sora',sans-serif;font-weight:600;font-size:13px;color:#4338ca;opacity:.45;z-index:1}
+
+/* STAT BOXES */
+.statbox{text-align:center;padding:12px;background:var(--sur2);border-radius:9px}
+.statval{font-family:'Sora',sans-serif;font-weight:700;font-size:19px}
+.statlbl{font-size:11px;color:var(--tm);margin-top:3px}
+
+/* ALERT BOX */
+.alertbox{padding:13px;border-radius:9px;border-left:3px solid var(--re);background:#fff5f5;border:1px solid #fecaca}
+.alertbox.am{background:#fffbeb;border:1px solid #fde68a;border-left:3px solid var(--am)}
+.alttitle{font-size:11.5px;font-weight:600;color:#991b1b;margin-bottom:7px}
+.alertbox.am .alttitle{color:#92400e}
+.altitem{font-size:12px;color:#7f1d1d;margin-bottom:4px}
+.alertbox.am .altitem{color:#78350f}
+
+/* SEMAFORO CHIP */
+.sem-chips{display:flex;gap:8px;flex-wrap:wrap}
+.semchip{display:flex;align-items:center;gap:6px;background:white;padding:6px 10px;border-radius:8px;border:1px solid var(--bor);font-size:12px}
+.semdot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+/* VIEW CONTAINERS */
+.view{display:none}.view.active{display:block}
+
+/* SCROLL */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#cbd5e0;border-radius:10px}
+
+/* SECTION DIVIDER */
+.sdiv{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sdiv-line{flex:1;height:1px;background:var(--bor)}
+.sdiv-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--tm);font-weight:600}
+
+/* FORM */
+.flabel{font-size:12px;font-weight:500;color:var(--ts);margin-bottom:5px;display:block}
+.finput{width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--bor);font-size:13px;font-family:inherit;color:var(--tp);background:white}
+.finput:focus{outline:none;border-color:var(--bb);box-shadow:0 0 0 3px rgba(0,48,135,.08)}
+.fgroup{margin-bottom:14px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* CHIP FILTER */
+.chipbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--bor);background:white;color:var(--ts);transition:all .15s;font-family:inherit}
+.chip.on{background:var(--bb);color:white;border-color:var(--bb)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:22px}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:1.5px;background:var(--bor)}
+.tl-item{position:relative;margin-bottom:18px}
+.tl-dot{position:absolute;left:-18px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 2px var(--bor)}
+.tl-dot.gr{background:var(--gr);box-shadow:0 0 0 2px rgba(16,185,129,.3)}
+.tl-dot.am{background:var(--am);box-shadow:0 0 0 2px rgba(245,158,11,.3)}
+.tl-dot.re{background:var(--re);box-shadow:0 0 0 2px rgba(239,68,68,.3)}
+.tl-dot.bl{background:var(--bb);box-shadow:0 0 0 2px rgba(0,48,135,.3)}
+.tl-time{font-size:11px;color:var(--tm);margin-bottom:2px}
+.tl-text{font-size:13px;line-height:1.4}
+.tl-text strong{font-weight:600}
+.tl-badge{display:inline-flex;margin-top:4px}
+
+/* PHOTO GRID */
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.photo-cell{aspect-ratio:1;border-radius:9px;overflow:hidden;position:relative;background:var(--sur2);display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--bor)}
+.photo-lbl{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:white;font-size:10px;padding:4px 7px;text-align:center}
+
+/* GAUGE */
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.gauge-ring{transform:rotate(-90deg)}
+
+/* REPORT SECTION */
+.rpt-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bor)}
+.rpt-row:last-child{border-bottom:none}
+.rpt-info{display:flex;align-items:center;gap:12px}
+.rpt-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.rpt-name{font-size:13px;font-weight:500}
+.rpt-meta{font-size:11px;color:var(--tm);margin-top:1px}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo-area">
+    <div style="background:white;border-radius:6px;padding:4px 6px;box-shadow:0 2px 8px rgba(0,0,0,.2);flex-shrink:0">
+      <img src="data:image/jpeg;base64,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" style="width:68px;height:auto;display:block" alt="Bimbo"/>
+    </div>
+    <div class="logo-text">
+      <span class="logo-brand">Field Pro</span>
+      <span class="logo-sub">Grupo Bimbo</span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <span class="nav-sec">Principal</span>
+    <button class="ni active" data-view="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </button>
+    <button class="ni" data-view="equipo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Equipo de Campo
+      <span class="nbadge">22</span>
+    </button>
+    <button class="ni" data-view="pdv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Puntos de Venta
+    </button>
+    <button class="ni" data-view="rutas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Rutas y GPS
+    </button>
+
+    <span class="nav-sec">Ejecución</span>
+    <button class="ni" data-view="implementacion">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Implementación PDV
+    </button>
+    <button class="ni" data-view="conteo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Conteo en Tienda
+      <span class="nbadge">4</span>
+    </button>
+    <button class="ni" data-view="reportes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Reportes y KPIs
+    </button>
+
+    <span class="nav-sec">Config.</span>
+    <button class="ni" data-view="config">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07A10 10 0 0 1 4.93 4.93"/></svg>
+      Configuración
+    </button>
+  </nav>
+
+  <div class="sb-foot">
+    <div class="user-pill">
+      <div class="avatar">GM</div>
+      <div style="display:flex;flex-direction:column">
+        <span class="uname">Gerente Nacional</span>
+        <span class="urole">Admin · Bimbo Perú</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ═══════════════════════════════════════
+     VIEW 1: DASHBOARD
+═══════════════════════════════════════ -->
+<div id="v-dashboard" class="view active">
+  <div class="topbar">
+    <div class="topbar-l">
+      <span class="ptitle">Dashboard de Operaciones</span>
+      <span class="psub">Semana 13 · Marzo 2026 · Actualizado hace 8 min</span>
+    </div>
+    <div class="topbar-r">
+      <div class="tabs"><button class="tab active">Hoy</button><button class="tab">Semana</button><button class="tab">Mes</button></div>
+      <div class="nbell"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4a5568" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="ndot"></div></div>
+      <button class="btn btn-p"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Exportar</button>
+    </div>
+  </div>
+  <div class="ha">
+    <div><h2>Resumen operativo — Semana 13</h2><p>22 promotores activos · Lima, Arequipa, Trujillo, Cusco, Chiclayo, Piura</p></div>
+    <div class="ha-chips"><span class="hchip on">✓ En ejecución</span><span class="hchip">3 alertas</span><span class="hchip">24–30 Mar</span></div>
+  </div>
+  <div class="content">
+    <div class="g5">
+      <div class="kc gr"><div class="ka"></div><div class="klbl">Cobertura</div><div class="kval gr">96.4%</div><div class="kmeta"><span class="kdelta up">▲ +1.2%</span><span class="kper">sem. ant.</span></div></div>
+      <div class="kc gr"><div class="ka"></div><div class="klbl">Efectividad</div><div class="kval gr">91.8%</div><div class="kmeta"><span class="kdelta up">▲ +0.5%</span><span class="kper">sem. ant.</span></div></div>
+      <div class="kc am"><div class="ka"></div><div class="klbl">Implementación</div><div class="kval am">82.3%</div><div class="kmeta"><span class="kdelta dn">▼ -2.1%</span><span class="kper">sem. ant.</span></div></div>
+      <div class="kc bl"><div class="ka"></div><div class="klbl">Conteo en tienda</div><div class="kval bl">88.9%</div><div class="kmeta"><span class="kdelta up">▲ +3.4%</span><span class="kper">sem. ant.</span></div></div>
+      <div class="kc bm"><div class="ka"></div><div class="klbl">Cumpl. de ruta</div><div class="kval bm">94.1%</div><div class="kmeta"><span class="kdelta fl">= 0%</span><span class="kper">sin var.</span></div></div>
+    </div>
+
+    <div class="g3">
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Monitoreo en tiempo real</div><div class="csub">GPS · Última actualización hace 3 min</div></div><button class="btn btn-o" style="font-size:11.5px;padding:5px 11px">● En vivo</button></div>
+        <div class="cb">
+          <div class="mapbox">
+            <div class="mgrid"></div>
+            <div class="mdot gr pulse" style="width:12px;height:12px;top:44%;left:27%"></div>
+            <div class="mdot gr" style="width:10px;height:10px;top:41%;left:31%"></div>
+            <div class="mdot gr" style="width:11px;height:11px;top:47%;left:25%"></div>
+            <div class="mdot gr" style="width:10px;height:10px;top:43%;left:33%"></div>
+            <div class="mdot am" style="width:11px;height:11px;top:49%;left:29%"></div>
+            <div class="mdot re pulse" style="width:10px;height:10px;top:46%;left:22%"></div>
+            <div class="mdot gr" style="width:10px;height:10px;top:24%;left:31%"></div>
+            <div class="mdot gr" style="width:9px;height:9px;top:21%;left:27%"></div>
+            <div class="mdot am" style="width:9px;height:9px;top:26%;left:34%"></div>
+            <div class="mdot gr" style="width:9px;height:9px;top:71%;left:36%"></div>
+            <div class="mdot gr" style="width:9px;height:9px;top:58%;left:54%"></div>
+            <div class="mleg">
+              <span class="mlegitem"><span class="mlegdot" style="background:var(--gr)"></span>En ruta (18)</span>
+              <span class="mlegitem"><span class="mlegdot" style="background:var(--am)"></span>Pausa (3)</span>
+              <span class="mlegitem"><span class="mlegdot" style="background:var(--re)"></span>Alerta (1)</span>
+            </div>
+            <span class="mlbl">Mapa GPS en vivo</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px">
+            <div class="statbox"><div class="statval" style="color:var(--bb)">187</div><div class="statlbl">PDV visitados hoy</div></div>
+            <div class="statbox"><div class="statval" style="color:var(--gr)">94%</div><div class="statlbl">Cumpl. ruta hoy</div></div>
+            <div class="statbox"><div class="statval" style="color:var(--am)">11</div><div class="statlbl">PDV pendientes</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ctitle">Actividad reciente</div></div>
+        <div class="cb" style="padding:0 18px">
+          <div class="alist">
+            <div class="ai"><div class="aico gr">✓</div><div><div class="atxt"><strong>Carlos M.</strong> completó implementación en PDV Mercado Central Norte</div><div class="atime">Hace 4 min · Lima Norte</div></div></div>
+            <div class="ai"><div class="aico bl">📋</div><div><div class="atxt"><strong>Lucía R.</strong> registró conteo — 48 SKUs verificados</div><div class="atime">Hace 9 min · Surco</div></div></div>
+            <div class="ai"><div class="aico re">⚠</div><div><div class="atxt"><strong>PDV Minimarket Express</strong> — No efectivo: tienda cerrada</div><div class="atime">Hace 15 min · Callao</div></div></div>
+            <div class="ai"><div class="aico am">📍</div><div><div class="atxt"><strong>Andrés P.</strong> se desvió de ruta asignada (550m)</div><div class="atime">Hace 22 min · San Isidro</div></div></div>
+            <div class="ai"><div class="aico gr">📸</div><div><div class="atxt"><strong>Patricia V.</strong> subió 6 fotos de evidencia · Layout actualizado</div><div class="atime">Hace 28 min · Miraflores</div></div></div>
+            <div class="ai"><div class="aico gr">✓</div><div><div class="atxt"><strong>Jorge T.</strong> completó ruta completa — 11/11 PDV</div><div class="atime">Hace 35 min · Arequipa</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Productividad por promotor</div><div class="csub">Score compuesto · Semana 13</div></div><button class="btn btn-o" style="font-size:11.5px;padding:5px 11px">Ver todos</button></div>
+        <div class="cb"><div class="tw"><table>
+          <thead><tr><th>#</th><th>Promotor</th><th>Ciudad</th><th>Cobertura</th><th>Implem.</th><th>Conteo</th><th>Score</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><strong style="color:var(--br)">1</strong></td><td><strong>Jorge Tello</strong></td><td><span class="badge bl">Arequipa</span></td><td><span style="color:var(--gr);font-weight:600">100%</span></td><td><span style="color:var(--gr);font-weight:600">97%</span></td><td><span style="color:var(--gr);font-weight:600">95%</span></td><td><strong style="color:var(--bb);font-size:14px">97.3</strong></td><td><span class="badge gr">Excelente</span></td></tr>
+            <tr><td><strong style="color:var(--br)">2</strong></td><td><strong>Patricia Vidal</strong></td><td><span class="badge bl">Miraflores</span></td><td><span style="color:var(--gr);font-weight:600">98%</span></td><td><span style="color:var(--gr);font-weight:600">94%</span></td><td><span style="color:var(--gr);font-weight:600">96%</span></td><td><strong style="color:var(--bb);font-size:14px">96.0</strong></td><td><span class="badge gr">Excelente</span></td></tr>
+            <tr><td>3</td><td>Carlos Medina</td><td><span class="badge bl">Lima Norte</span></td><td><span style="color:var(--gr);font-weight:600">96%</span></td><td><span style="color:var(--gr);font-weight:600">91%</span></td><td><span style="color:var(--gr);font-weight:600">93%</span></td><td><strong style="color:var(--bb);font-size:14px">93.3</strong></td><td><span class="badge gr">Bueno</span></td></tr>
+            <tr><td>4</td><td>Lucía Ramos</td><td><span class="badge bl">Surco</span></td><td><span style="color:var(--gr);font-weight:600">95%</span></td><td><span style="color:var(--am);font-weight:600">85%</span></td><td><span style="color:var(--gr);font-weight:600">90%</span></td><td><strong style="color:var(--bb);font-size:14px">90.0</strong></td><td><span class="badge gr">Bueno</span></td></tr>
+            <tr><td>5</td><td>Andrés Palomino</td><td><span class="badge bl">San Isidro</span></td><td><span style="color:var(--am);font-weight:600">88%</span></td><td><span style="color:var(--am);font-weight:600">82%</span></td><td><span style="color:var(--am);font-weight:600">84%</span></td><td><strong style="color:var(--am);font-size:14px">84.7</strong></td><td><span class="badge am">Regular</span></td></tr>
+            <tr><td>6</td><td>Rosa Castillo</td><td><span class="badge bl">Callao</span></td><td><span style="color:var(--re);font-weight:600">71%</span></td><td><span style="color:var(--re);font-weight:600">68%</span></td><td><span style="color:var(--am);font-weight:600">79%</span></td><td><strong style="color:var(--re);font-size:14px">72.7</strong></td><td><span class="badge re">Crítico</span></td></tr>
+          </tbody>
+        </table></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Implementación por canal</div><div class="csub">% cumplimiento materiales PDV — Sem 13</div></div></div>
+        <div class="cb">
+          <div class="prow"><div class="ph"><span class="plbl">Autoservicios</span><span class="ppct" style="color:var(--gr)">93%</span></div><div class="pt"><div class="pf gr" style="width:93%"></div></div></div>
+          <div class="prow"><div class="ph"><span class="plbl">Bodegas</span><span class="ppct" style="color:var(--gr)">88%</span></div><div class="pt"><div class="pf gr" style="width:88%"></div></div></div>
+          <div class="prow"><div class="ph"><span class="plbl">Tiendas de conveniencia</span><span class="ppct" style="color:var(--am)">81%</span></div><div class="pt"><div class="pf am" style="width:81%"></div></div></div>
+          <div class="prow"><div class="ph"><span class="plbl">Minimarkets independientes</span><span class="ppct" style="color:var(--am)">76%</span></div><div class="pt"><div class="pf am" style="width:76%"></div></div></div>
+          <div style="margin-top:16px;padding:13px;background:var(--sur2);border-radius:9px">
+            <div style="font-size:12px;font-weight:600;margin-bottom:9px">Semáforo de materiales</div>
+            <div class="sem-chips">
+              <div class="semchip"><span class="semdot" style="background:var(--gr)"></span>Exhibidor / anaquel <strong style="color:var(--gr)">94%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Tendencia semanal de KPIs</div><div class="csub">Semanas 6–13</div></div></div>
+        <div class="cb">
+          <div style="display:flex;gap:10px;margin-bottom:14px">
+            <span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ts)"><span style="width:12px;height:3px;border-radius:2px;background:var(--gr);display:inline-block"></span>Cobertura</span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ts)"><span style="width:12px;height:3px;border-radius:2px;background:var(--br);display:inline-block"></span>Implementación</span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ts)"><span style="width:12px;height:3px;border-radius:2px;background:var(--bb);display:inline-block"></span>Conteo</span>
+          </div>
+          <div style="position:relative;height:140px">
+            <svg viewBox="0 0 560 130" width="100%" height="100%" style="overflow:visible">
+              <line x1="0" y1="26" x2="560" y2="26" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+              <line x1="0" y1="52" x2="560" y2="52" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+              <line x1="0" y1="78" x2="560" y2="78" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+              <line x1="0" y1="104" x2="560" y2="104" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+              <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,55 80,49 160,47 240,44 320,41 400,39 480,37 560,28"/>
+              <polyline fill="none" stroke="#E30613" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,97 80,92 160,95 240,87 320,83 400,86 480,81 560,77"/>
+              <polyline fill="none" stroke="#003087" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,87 80,85 160,82 240,79 320,76 400,71 480,67 560,62"/>
+              <circle cx="560" cy="28" r="4" fill="#10b981"/>
+              <circle cx="560" cy="77" r="4" fill="#E30613"/>
+              <circle cx="560" cy="62" r="4" fill="#003087"/>
+              <text x="0" y="122" font-size="10" fill="#8a94a8" text-anchor="middle">S6</text>
+              <text x="80" y="122" font-size="10" fill="#8a94a8" text-anchor="middle">S7</text>
+              <text x="160" y="122" font-size="10" fill="#8a94a8" text-anchor="middle">S8</text>
+              <text x="240" y="122" font-size="10" fill="#8a94a8" text-anchor="middle">S9</text>
+              <text x="320" y="122" font-size="10" fill="#8a94a8" text-anchor="middle">S10</text>
+              <text x="400" y="122" font-size="10" fill="#8a94a8" text-anchor="middle">S11</text>
+              <text x="480" y="122" font-size="10" fill="#8a94a8" text-anchor="middle">S12</text>
+              <text x="560" y="122" font-size="10" fill="#003087" font-weight="600" text-anchor="middle">S13</text>
+              <text x="-6" y="30" font-size="10" fill="#8a94a8" text-anchor="end">100%</text>
+              <text x="-6" y="56" font-size="10" fill="#8a94a8" text-anchor="end">90%</text>
+              <text x="-6" y="82" font-size="10" fill="#8a94a8" text-anchor="end">80%</text>
+              <text x="-6" y="108" font-size="10" fill="#8a94a8" text-anchor="end">70%</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Motivos de no efectividad</div><div class="csub">Semana 13 · 24 incidencias</div></div></div>
+        <div class="cb">
+          <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:16px">
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px">Tienda cerrada</span><span style="font-size:13px;font-weight:600">9</span></div><div class="pt"><div class="pf re" style="width:37.5%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px">Administrador ausente</span><span style="font-size:13px;font-weight:600">6</span></div><div class="pt"><div class="pf am" style="width:25%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px">Sin stock en tienda</span><span style="font-size:13px;font-weight:600">5</span></div><div class="pt"><div class="pf am" style="width:20.8%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px">No permitieron ingreso</span><span style="font-size:13px;font-weight:600">3</span></div><div class="pt"><div class="pf bl" style="width:12.5%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px">Otros</span><span style="font-size:13px;font-weight:600">1</span></div><div class="pt"><div class="pf" style="width:4.1%;background:var(--tm)"></div></div></div>
+          </div>
+          <div class="alertbox"><div class="alttitle">⚠ 3 alertas activas</div><div class="altitem">• Rosa Castillo — Cobertura &lt;75% (3ra semana)</div><div class="altitem">• Andrés P. — Desvío de ruta GPS</div><div class="altitem">• Zona Callao — Implementación en caída</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;padding:18px;color:var(--tm);font-size:12px;border-top:1px solid var(--bor)">Bimbo Field Pro · Plataforma de Gestión de Fuerza de Ventas · TT Audit S.A.C.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     VIEW 2: EQUIPO DE CAMPO
+═══════════════════════════════════════ -->
+<div id="v-equipo" class="view">
+  <div class="topbar">
+    <div class="topbar-l"><span class="ptitle">Equipo de Campo</span><span class="psub">22 promotores activos · Semana 13</span></div>
+    <div class="topbar-r">
+      <button class="btn btn-o">+ Nuevo promotor</button>
+      <button class="btn btn-p">Exportar nómina</button>
+    </div>
+  </div>
+  <div class="ha"><div><h2>Gestión de fuerza de ventas</h2><p>Supervisores, promotores y asignaciones de zona</p></div><div class="ha-chips"><span class="hchip on">22 activos</span><span class="hchip">2 supervisores</span><span class="hchip">6 ciudades</span></div></div>
+  <div class="content">
+    <div class="chipbar">
+      <button class="chip on">Todos</button>
+      <button class="chip">Lima</button>
+      <button class="chip">Arequipa</button>
+      <button class="chip">Trujillo</button>
+      <button class="chip">Cusco</button>
+      <button class="chip">Chiclayo</button>
+      <button class="chip">Piura</button>
+    </div>
+    <div class="g4" style="margin-bottom:18px">
+      <div class="kc bl"><div class="ka"></div><div class="klbl">Total promotores</div><div class="kval bl">22</div><div class="kmeta"><span class="kper">en campo esta semana</span></div></div>
+      <div class="kc gr"><div class="ka"></div><div class="klbl">Activos hoy</div><div class="kval gr">18</div><div class="kmeta"><span class="kdelta up">▲ +2</span><span class="kper">vs ayer</span></div></div>
+      <div class="kc am"><div class="ka"></div><div class="klbl">En pausa / incidencia</div><div class="kval am">3</div><div class="kmeta"><span class="kper">seguimiento requerido</span></div></div>
+      <div class="kc re"><div class="ka"></div><div class="klbl">Alertas críticas</div><div class="kval re">1</div><div class="kmeta"><span class="kper">acción inmediata</span></div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ctitle">Directorio de promotores</div><div class="csub">Performance acumulado · Semana 13</div></div>
+        <input class="finput" style="width:220px;font-size:12px;padding:6px 11px" placeholder="🔍 Buscar promotor..."/>
+      </div>
+      <div class="cb"><div class="tw"><table>
+        <thead><tr><th>Promotor</th><th>Ciudad / Zona</th><th>Supervisor</th><th>PDV asig.</th><th>Cob.</th><th>Efect.</th><th>Impl.</th><th>Score</th><th>Estado</th><th>Últ. actividad</th></tr></thead>
+        <tbody>
+          <tr><td><div style="font-weight:500">Jorge Tello</div><div style="font-size:11px;color:var(--tm)">DNI 45231876</div></td><td><span class="badge bl">Arequipa</span></td><td>José M.</td><td>11</td><td><span style="color:var(--gr);font-weight:600">100%</span></td><td><span style="color:var(--gr);font-weight:600">97%</span></td><td><span style="color:var(--gr);font-weight:600">97%</span></td><td><strong style="color:var(--gr)">97.3</strong></td><td><span class="badge gr">Excelente</span></td><td style="font-size:11px;color:var(--tm)">Hace 35 min</td></tr>
+          <tr><td><div style="font-weight:500">Patricia Vidal</div><div style="font-size:11px;color:var(--tm)">DNI 47891234</div></td><td><span class="badge bl">Miraflores</span></td><td>Roxana H.</td><td>14</td><td><span style="color:var(--gr);font-weight:600">98%</span></td><td><span style="color:var(--gr);font-weight:600">94%</span></td><td><span style="color:var(--gr);font-weight:600">96%</span></td><td><strong style="color:var(--gr)">96.0</strong></td><td><span class="badge gr">Excelente</span></td><td style="font-size:11px;color:var(--tm)">Hace 28 min</td></tr>
+          <tr><td><div style="font-weight:500">Carlos Medina</div><div style="font-size:11px;color:var(--tm)">DNI 43210987</div></td><td><span class="badge bl">Lima Norte</span></td><td>Roxana H.</td><td>12</td><td><span style="color:var(--gr);font-weight:600">96%</span></td><td><span style="color:var(--gr);font-weight:600">91%</span></td><td><span style="color:var(--gr);font-weight:600">93%</span></td><td><strong style="color:var(--gr)">93.3</strong></td><td><span class="badge gr">Bueno</span></td><td style="font-size:11px;color:var(--tm)">Hace 4 min</td></tr>
+          <tr><td><div style="font-weight:500">Lucía Ramos</div><div style="font-size:11px;color:var(--tm)">DNI 46543210</div></td><td><span class="badge bl">Surco</span></td><td>Roxana H.</td><td>13</td><td><span style="color:var(--gr);font-weight:600">95%</span></td><td><span style="color:var(--gr);font-weight:600">90%</span></td><td><span style="color:var(--am);font-weight:600">85%</span></td><td><strong style="color:var(--gr)">90.0</strong></td><td><span class="badge gr">Bueno</span></td><td style="font-size:11px;color:var(--tm)">Hace 9 min</td></tr>
+          <tr><td><div style="font-weight:500">Miguel Quispe</div><div style="font-size:11px;color:var(--tm)">DNI 44321098</div></td><td><span class="badge bl">Trujillo</span></td><td>José M.</td><td>10</td><td><span style="color:var(--gr);font-weight:600">93%</span></td><td><span style="color:var(--gr);font-weight:600">89%</span></td><td><span style="color:var(--am);font-weight:600">83%</span></td><td><strong style="color:var(--am)">88.3</strong></td><td><span class="badge am">Regular</span></td><td style="font-size:11px;color:var(--tm)">Hace 1 h</td></tr>
+          <tr><td><div style="font-weight:500">Sofía Flores</div><div style="font-size:11px;color:var(--tm)">DNI 48765432</div></td><td><span class="badge bl">Cusco</span></td><td>José M.</td><td>9</td><td><span style="color:var(--gr);font-weight:600">91%</span></td><td><span style="color:var(--am);font-weight:600">86%</span></td><td><span style="color:var(--am);font-weight:600">80%</span></td><td><strong style="color:var(--am)">85.7</strong></td><td><span class="badge am">Regular</span></td><td style="font-size:11px;color:var(--tm)">Hace 2 h</td></tr>
+          <tr><td><div style="font-weight:500">Andrés Palomino</div><div style="font-size:11px;color:var(--tm)">DNI 45678901</div></td><td><span class="badge bl">San Isidro</span></td><td>Roxana H.</td><td>12</td><td><span style="color:var(--am);font-weight:600">88%</span></td><td><span style="color:var(--am);font-weight:600">82%</span></td><td><span style="color:var(--am);font-weight:600">84%</span></td><td><strong style="color:var(--am)">84.7</strong></td><td><span class="badge am">Regular</span></td><td style="font-size:11px;color:var(--tm)">Hace 22 min</td></tr>
+          <tr><td><div style="font-weight:500">Rosa Castillo</div><div style="font-size:11px;color:var(--tm)">DNI 43987654</div></td><td><span class="badge bl">Callao</span></td><td>Roxana H.</td><td>11</td><td><span style="color:var(--re);font-weight:600">71%</span></td><td><span style="color:var(--re);font-weight:600">68%</span></td><td><span style="color:var(--re);font-weight:600">67%</span></td><td><strong style="color:var(--re)">68.7</strong></td><td><span class="badge re">Crítico</span></td><td style="font-size:11px;color:var(--tm)">Hace 3 h</td></tr>
+        </tbody>
+      </table></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     VIEW 3: PUNTOS DE VENTA
+═══════════════════════════════════════ -->
+<div id="v-pdv" class="view">
+  <div class="topbar">
+    <div class="topbar-l"><span class="ptitle">Puntos de Venta</span><span class="psub">198 PDV activos en 6 ciudades</span></div>
+    <div class="topbar-r"><button class="btn btn-o">+ Nuevo PDV</button><button class="btn btn-p">Exportar</button></div>
+  </div>
+  <div class="ha"><div><h2>Trazabilidad de implementaciones</h2><p>Estado actualizado al cierre de Semana 13</p></div><div class="ha-chips"><span class="hchip on">198 activos</span><span class="hchip">11 pendientes</span><span class="hchip">3 en alerta</span></div></div>
+  <div class="content">
+    <div class="g4" style="margin-bottom:18px">
+      <div class="kc gr"><div class="ka"></div><div class="klbl">PDV implementados</div><div class="kval gr">181</div><div class="kmeta"><span class="kdelta up">▲ +7</span><span class="kper">vs sem. ant.</span></div></div>
+      <div class="kc am"><div class="ka"></div><div class="klbl">Pendientes</div><div class="kval am">11</div><div class="kmeta"><span class="kper">sin visita esta semana</span></div></div>
+      <div class="kc re"><div class="ka"></div><div class="klbl">Con incidencia</div><div class="kval re">6</div><div class="kmeta"><span class="kper">requieren acción</span></div></div>
+      <div class="kc bl"><div class="ka"></div><div class="klbl">% cobertura total</div><div class="kval bl">96.4%</div><div class="kmeta"><span class="kdelta up">▲ +1.2%</span><span class="kper">meta: 95%</span></div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">PDV por canal</div><div class="csub">Distribución y estado de implementación</div></div></div>
+        <div class="cb"><div class="tw"><table>
+          <thead><tr><th>Canal</th><th>PDV Total</th><th>Implementados</th><th>Pendientes</th><th>% Cumplimiento</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Autoservicios</strong></td><td>38</td><td>35</td><td>3</td><td><span style="color:var(--gr);font-weight:600">92.1%</span></td><td><span class="badge gr">Verde</span></td></tr>
+            <tr><td><strong>Bodegas</strong></td><td>72</td><td>63</td><td>9</td><td><span style="color:var(--am);font-weight:600">87.5%</span></td><td><span class="badge am">Amarillo</span></td></tr>
+            <tr><td><strong>Tiendas conveniencia</strong></td><td>41</td><td>34</td><td>7</td><td><span style="color:var(--am);font-weight:600">82.9%</span></td><td><span class="badge am">Amarillo</span></td></tr>
+            <tr><td><strong>Minimarkets independ.</strong></td><td>31</td><td>24</td><td>7</td><td><span style="color:var(--am);font-weight:600">77.4%</span></td><td><span class="badge am">Amarillo</span></td></tr>
+            <tr><td><strong>Farmacias / salud</strong></td><td>16</td><td>15</td><td>1</td><td><span style="color:var(--gr);font-weight:600">93.8%</span></td><td><span class="badge gr">Verde</span></td></tr>
+          </tbody>
+        </table></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Últimas visitas registradas</div><div class="csub">Con evidencia fotográfica</div></div></div>
+        <div class="cb" style="padding:0 18px">
+          <div class="alist">
+            <div class="ai"><div class="aico gr">📸</div><div><div class="atxt"><strong>Bodega Flores — Surco</strong> · Exhibidor implementado, fotos OK</div><div class="atime">Hoy 11:42 · Lucía Ramos · 4 fotos</div></div></div>
+            <div class="ai"><div class="aico gr">✓</div><div><div class="atxt"><strong>Wong San Borja</strong> · Layout actualizado, marcaprecios OK</div><div class="atime">Hoy 10:15 · Carlos Medina · 6 fotos</div></div></div>
+            <div class="ai"><div class="aico am">⚠</div><div><div class="atxt"><strong>Minimarket Solano — Callao</strong> · Sin stock — implementación parcial</div><div class="atime">Hoy 09:30 · Rosa Castillo · 2 fotos</div></div></div>
+            <div class="ai"><div class="aico gr">📸</div><div><div class="atxt"><strong>Tottus Miraflores</strong> · Exhibidor OK, planograma cumplido</div><div class="atime">Hoy 08:55 · Patricia Vidal · 8 fotos</div></div></div>
+            <div class="ai"><div class="aico re">✗</div><div><div class="atxt"><strong>Bodega El Sol — Callao</strong> · No efectivo: tienda cerrada</div><div class="atime">Hoy 08:20 · Rosa Castillo · 0 fotos</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ctitle">Detalle de PDV con incidencia activa</div><div class="csub">Requieren seguimiento esta semana</div></div></div>
+      <div class="cb"><div class="tw"><table>
+        <thead><tr><th>PDV</th><th>Canal</th><th>Ciudad</th><th>Promotor</th><th>Incidencia</th><th>Días</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bodega El Sol</strong></td><td>Bodega</td><td>Callao</td><td>Rosa Castillo</td><td>Sin visita efectiva (3 sem.)</td><td><span style="color:var(--re);font-weight:600">21</span></td><td><span class="badge re">Alta</span></td></tr>
+          <tr><td><strong>Minimarket Solano</strong></td><td>Minimarket</td><td>Callao</td><td>Rosa Castillo</td><td>Stock agotado recurrente</td><td><span style="color:var(--am);font-weight:600">14</span></td><td><span class="badge am">Media</span></td></tr>
+          <tr><td><strong>Bodega Rodríguez</strong></td><td>Bodega</td><td>Lima Norte</td><td>Carlos Medina</td><td>Exhibidor dañado — OT pendiente</td><td><span style="color:var(--am);font-weight:600">7</span></td><td><span class="badge am">Media</span></td></tr>
+          <tr><td><strong>Tienda Fast S.</strong></td><td>Conveniencia</td><td>San Isidro</td><td>Andrés Palomino</td><td>No permitió ingreso</td><td><span style="color:var(--gr);font-weight:600">3</span></td><td><span class="badge gr">Baja</span></td></tr>
+        </tbody>
+      </table></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     VIEW 4: RUTAS Y GPS
+═══════════════════════════════════════ -->
+<div id="v-rutas" class="view">
+  <div class="topbar">
+    <div class="topbar-l"><span class="ptitle">Rutas y GPS</span><span class="psub">Monitoreo en tiempo real · 22 dispositivos activos</span></div>
+    <div class="topbar-r"><button class="btn btn-o">Reconfigurar ruta</button><button class="btn btn-p">Ver historial</button></div>
+  </div>
+  <div class="ha"><div><h2>Control de rutas y cumplimiento GPS</h2><p>Trazabilidad de movimiento y alertas de desvío automáticas</p></div><div class="ha-chips"><span class="hchip on">18 en ruta</span><span class="hchip">3 en pausa</span><span class="hchip">1 alerta</span></div></div>
+  <div class="content">
+    <div class="g4" style="margin-bottom:18px">
+      <div class="kc bm"><div class="ka"></div><div class="klbl">Cumpl. ruta hoy</div><div class="kval bm">94.1%</div><div class="kmeta"><span class="kdelta fl">= 0%</span><span class="kper">vs ayer</span></div></div>
+      <div class="kc gr"><div class="ka"></div><div class="klbl">PDV visitados hoy</div><div class="kval gr">187</div><div class="kmeta"><span class="kper">de 198 programados</span></div></div>
+      <div class="kc am"><div class="ka"></div><div class="klbl">Desvíos detectados</div><div class="kval am">2</div><div class="kmeta"><span class="kper">alerta automática</span></div></div>
+      <div class="kc re"><div class="ka"></div><div class="klbl">Fuera de zona</div><div class="kval re">1</div><div class="kmeta"><span class="kper">+550m del punto asig.</span></div></div>
+    </div>
+    <div class="g3">
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Mapa de rutas en tiempo real</div><div class="csub">GPS · Puntos verdes = en ruta · Rojos = alerta</div></div><button class="btn btn-o" style="font-size:11.5px;padding:5px 11px">● En vivo</button></div>
+        <div class="cb">
+          <div class="mapbox" style="height:280px">
+            <div class="mgrid"></div>
+            <!-- Route lines suggestion -->
+            <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 400 280">
+              <polyline points="108,124 115,118 121,112 128,106" fill="none" stroke="rgba(16,185,129,.4)" stroke-width="2" stroke-dasharray="4,3"/>
+              <polyline points="92,128 99,121 104,125 110,119" fill="none" stroke="rgba(16,185,129,.3)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            </svg>
+            <div class="mdot gr pulse" style="width:13px;height:13px;top:44%;left:27%"></div>
+            <div class="mdot gr" style="width:11px;height:11px;top:41%;left:31%"></div>
+            <div class="mdot gr" style="width:12px;height:12px;top:47%;left:25%"></div>
+            <div class="mdot gr" style="width:11px;height:11px;top:43%;left:33%"></div>
+            <div class="mdot am pulse" style="width:12px;height:12px;top:49%;left:29%"></div>
+            <div class="mdot re pulse" style="width:12px;height:12px;top:46%;left:22%"></div>
+            <div class="mdot gr" style="width:10px;height:10px;top:24%;left:31%"></div>
+            <div class="mdot gr" style="width:10px;height:10px;top:21%;left:27%"></div>
+            <div class="mdot gr" style="width:10px;height:10px;top:26%;left:34%"></div>
+            <div class="mdot gr" style="width:10px;height:10px;top:71%;left:36%"></div>
+            <div class="mdot gr" style="width:9px;height:9px;top:66%;left:42%"></div>
+            <div class="mdot gr" style="width:9px;height:9px;top:58%;left:54%"></div>
+            <div class="mleg">
+              <span class="mlegitem"><span class="mlegdot" style="background:var(--gr)"></span>En ruta (18)</span>
+              <span class="mlegitem"><span class="mlegdot" style="background:var(--am)"></span>Pausa (3)</span>
+              <span class="mlegitem"><span class="mlegdot" style="background:var(--re)"></span>Alerta (1)</span>
+            </div>
+            <span class="mlbl">Mapa GPS · Rutas activas</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:14px">
+            <div class="statbox"><div class="statval" style="color:var(--bb)">187</div><div class="statlbl">Visitados hoy</div></div>
+            <div class="statbox"><div class="statval" style="color:var(--gr)">11</div><div class="statlbl">Pendientes</div></div>
+            <div class="statbox"><div class="statval" style="color:var(--am)">2</div><div class="statlbl">En pausa &gt;30min</div></div>
+            <div class="statbox"><div class="statval" style="color:var(--re)">1</div><div class="statlbl">Desvío activo</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Estado por promotor</div><div class="csub">Actualización GPS en tiempo real</div></div></div>
+        <div class="cb" style="padding:0 18px">
+          <div class="alist">
+            <div class="ai"><div class="aico gr" style="font-size:10px;font-weight:700">GPS</div><div style="flex:1"><div class="atxt"><strong>Jorge Tello</strong> — En ruta · PDV 11/11</div><div class="atime">Arequipa · Última señal: hace 2 min</div></div><span class="badge gr">Completo</span></div>
+            <div class="ai"><div class="aico gr" style="font-size:10px;font-weight:700">GPS</div><div style="flex:1"><div class="atxt"><strong>Patricia Vidal</strong> — En tránsito · PDV 12/14</div><div class="atime">Miraflores · Última señal: hace 1 min</div></div><span class="badge bl">En curso</span></div>
+            <div class="ai"><div class="aico gr" style="font-size:10px;font-weight:700">GPS</div><div style="flex:1"><div class="atxt"><strong>Carlos Medina</strong> — Visitando PDV · PDV 9/12</div><div class="atime">Lima Norte · Última señal: hace 3 min</div></div><span class="badge bl">En curso</span></div>
+            <div class="ai"><div class="aico am" style="font-size:10px;font-weight:700">GPS</div><div style="flex:1"><div class="atxt"><strong>Andrés Palomino</strong> — ⚠ Desvío 550m del punto</div><div class="atime">San Isidro · Última señal: hace 4 min</div></div><span class="badge am">Alerta</span></div>
+            <div class="ai"><div class="aico am" style="font-size:10px;font-weight:700">GPS</div><div style="flex:1"><div class="atxt"><strong>Lucía Ramos</strong> — En pausa (28 min)</div><div class="atime">Surco · Última señal: hace 28 min</div></div><span class="badge am">Pausa</span></div>
+            <div class="ai"><div class="aico re" style="font-size:10px;font-weight:700">GPS</div><div style="flex:1"><div class="atxt"><strong>Rosa Castillo</strong> — Sin señal GPS activa</div><div class="atime">Callao · Última señal: hace 3 h</div></div><span class="badge re">Crítico</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ctitle">Cumplimiento de rutas por promotor · Semana 13</div><div class="csub">PDV visitados vs programados</div></div></div>
+      <div class="cb"><div class="tw"><table>
+        <thead><tr><th>Promotor</th><th>Ciudad</th><th>PDV Prog.</th><th>Visitados</th><th>% Cumpl.</th><th>Desvíos</th><th>Tiempo prom. PDV</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Jorge Tello</td><td>Arequipa</td><td>11</td><td>11</td><td><span style="color:var(--gr);font-weight:600">100%</span></td><td>0</td><td>22 min</td><td><span class="badge gr">Óptimo</span></td></tr>
+          <tr><td>Patricia Vidal</td><td>Miraflores</td><td>14</td><td>13</td><td><span style="color:var(--gr);font-weight:600">92.9%</span></td><td>0</td><td>19 min</td><td><span class="badge gr">Bueno</span></td></tr>
+          <tr><td>Carlos Medina</td><td>Lima Norte</td><td>12</td><td>11</td><td><span style="color:var(--gr);font-weight:600">91.7%</span></td><td>0</td><td>24 min</td><td><span class="badge gr">Bueno</span></td></tr>
+          <tr><td>Andrés Palomino</td><td>San Isidro</td><td>12</td><td>10</td><td><span style="color:var(--am);font-weight:600">83.3%</span></td><td>1</td><td>31 min</td><td><span class="badge am">Regular</span></td></tr>
+          <tr><td>Lucía Ramos</td><td>Surco</td><td>13</td><td>11</td><td><span style="color:var(--am);font-weight:600">84.6%</span></td><td>0</td><td>27 min</td><td><span class="badge am">Regular</span></td></tr>
+          <tr><td>Rosa Castillo</td><td>Callao</td><td>11</td><td>7</td><td><span style="color:var(--re);font-weight:600">63.6%</span></td><td>1</td><td>—</td><td><span class="badge re">Crítico</span></td></tr>
+        </tbody>
+      </table></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     VIEW 5: IMPLEMENTACIÓN PDV
+═══════════════════════════════════════ -->
+<div id="v-implementacion" class="view">
+  <div class="topbar">
+    <div class="topbar-l"><span class="ptitle">Implementación en PDV</span><span class="psub">Trazabilidad de materiales y exhibición · Semana 13</span></div>
+    <div class="topbar-r"><button class="btn btn-o">Registrar OT</button><button class="btn btn-p">Exportar semáforo</button></div>
+  </div>
+  <div class="ha"><div><h2>Control de materiales y ejecución en punto de venta</h2><p>Evidencia fotográfica · Estado de exhibidores · OTs pendientes</p></div><div class="ha-chips"><span class="hchip on">82.3% cumplimiento</span><span class="hchip">6 OTs pendientes</span><span class="hchip">3 en alerta</span></div></div>
+  <div class="content">
+    <div class="g4" style="margin-bottom:18px">
+      <div class="kc am"><div class="ka"></div><div class="klbl">Impl. promedio</div><div class="kval am">82.3%</div><div class="kmeta"><span class="kdelta dn">▼ -2.1%</span><span class="kper">sem. ant.</span></div></div>
+      <div class="kc gr"><div class="ka"></div><div class="klbl">PDV con impl. completa</div><div class="kval gr">149</div><div class="kmeta"><span class="kper">de 198 PDV</span></div></div>
+      <div class="kc re"><div class="ka"></div><div class="klbl">OTs pendientes</div><div class="kval re">6</div><div class="kmeta"><span class="kper">exhibidores / instalac.</span></div></div>
+      <div class="kc bl"><div class="ka"></div><div class="klbl">Fotos de evidencia</div><div class="kval bl">1,247</div><div class="kmeta"><span class="kdelta up">▲ +183</span><span class="kper">vs sem. ant.</span></div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Semáforo de implementación por canal</div><div class="csub">% cumplimiento por tipo de material · Semana 13</div></div></div>
+        <div class="cb">
+          <div class="prow"><div class="ph"><span class="plbl">Autoservicios</span><span class="ppct" style="color:var(--gr)">93%</span></div><div class="pt"><div class="pf gr" style="width:93%"></div></div></div>
+          <div class="prow"><div class="ph"><span class="plbl">Bodegas</span><span class="ppct" style="color:var(--gr)">88%</span></div><div class="pt"><div class="pf gr" style="width:88%"></div></div></div>
+          <div class="prow"><div class="ph"><span class="plbl">Tiendas de conveniencia</span><span class="ppct" style="color:var(--am)">81%</span></div><div class="pt"><div class="pf am" style="width:81%"></div></div></div>
+          <div class="prow"><div class="ph"><span class="plbl">Minimarkets independientes</span><span class="ppct" style="color:var(--am)">76%</span></div><div class="pt"><div class="pf am" style="width:76%"></div></div></div>
+          <div style="margin-top:16px;padding:13px;background:var(--sur2);border-radius:9px">
+            <div style="font-size:12px;font-weight:600;margin-bottom:9px">Semáforo por indicador</div>
+            <div class="sem-chips"><div class="semchip"><span class="semdot" style="background:var(--gr)"></span>Exhibidor / anaquel <strong style="color:var(--gr)">94%</strong></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Órdenes de trabajo (OTs)</div><div class="csub">Instalación y mantenimiento de exhibidores</div></div></div>
+        <div class="cb" style="padding:0 18px">
+          <div class="alist">
+            <div class="ai"><div class="aico re">🔧</div><div><div class="atxt"><strong>OT-0041</strong> — Exhibidor dañado · Bodega Rodríguez, Lima Norte</div><div class="atime">Prioridad alta · 7 días pendiente · Carlos Medina</div></div></div>
+            <div class="ai"><div class="aico am">🔧</div><div><div class="atxt"><strong>OT-0039</strong> — Instalación nuevo exhibidor · Minimarket Solano, Callao</div><div class="atime">Prioridad media · 5 días pendiente</div></div></div>
+            <div class="ai"><div class="aico am">🔧</div><div><div class="atxt"><strong>OT-0038</strong> — Reposición material POP · Tottus Miraflores</div><div class="atime">Prioridad media · 3 días pendiente · Patricia Vidal</div></div></div>
+            <div class="ai"><div class="aico bl">🔧</div><div><div class="atxt"><strong>OT-0035</strong> — Actualización marcaprecios · Bodega Flores, Surco</div><div class="atime">Prioridad baja · 2 días pendiente</div></div></div>
+            <div class="ai"><div class="aico gr">✓</div><div><div class="atxt"><strong>OT-0033</strong> — Instalación exhibidor · Wong San Borja</div><div class="atime">Completada hoy · Carlos Medina · Evidencia OK</div></div></div>
+            <div class="ai"><div class="aico gr">✓</div><div><div class="atxt"><strong>OT-0031</strong> — Cenefa promo Verano · Tottus Surco</div><div class="atime">Completada ayer · Patricia Vidal</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ctitle">Evidencia fotográfica reciente</div><div class="csub">Fotos subidas esta semana por los promotores</div></div><button class="btn btn-o" style="font-size:11.5px;padding:5px 11px">Ver todas</button></div>
+      <div class="cb">
+        <div class="photo-grid">
+          <div class="photo-cell">🏪<div class="photo-lbl">Wong S.B. · Carlos M.</div></div>
+          <div class="photo-cell" style="background:#e0f2fe">🏬<div class="photo-lbl">Tottus MFL · Patricia V.</div></div>
+          <div class="photo-cell" style="background:#fef9c3">🛒<div class="photo-lbl">B. Flores · Lucía R.</div></div>
+          <div class="photo-cell" style="background:#f0fdf4">🏪<div class="photo-lbl">Plaza Vea · Jorge T.</div></div>
+          <div class="photo-cell" style="background:#fdf4ff">🏬<div class="photo-lbl">Metro Lima N. · Carlos M.</div></div>
+          <div class="photo-cell" style="background:#fff7ed">🛒<div class="photo-lbl">B. Ramírez · Miguel Q.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     VIEW 6: CONTEO EN TIENDA
+═══════════════════════════════════════ -->
+<div id="v-conteo" class="view">
+  <div class="topbar">
+    <div class="topbar-l"><span class="ptitle">Conteo en Tienda</span><span class="psub">Control de inventario y stock en PDV · Semana 13</span></div>
+    <div class="topbar-r"><button class="btn btn-o">Registrar conteo</button><button class="btn btn-p">Exportar conteos</button></div>
+  </div>
+  <div class="ha"><div><h2>Verificación de stock y presencia en anaquel</h2><p>4 alertas de quiebre de stock detectadas esta semana</p></div><div class="ha-chips"><span class="hchip on">88.9% cobertura conteo</span><span class="hchip">4 alertas stock</span><span class="hchip">1,247 SKUs verificados</span></div></div>
+  <div class="content">
+    <div class="g4" style="margin-bottom:18px">
+      <div class="kc bl"><div class="ka"></div><div class="klbl">% PDV con conteo</div><div class="kval bl">88.9%</div><div class="kmeta"><span class="kdelta up">▲ +3.4%</span><span class="kper">sem. ant.</span></div></div>
+      <div class="kc gr"><div class="ka"></div><div class="klbl">SKUs verificados</div><div class="kval gr">1,247</div><div class="kmeta"><span class="kper">esta semana</span></div></div>
+      <div class="kc re"><div class="ka"></div><div class="klbl">Alertas de quiebre</div><div class="kval re">4</div><div class="kmeta"><span class="kper">stock insuficiente</span></div></div>
+      <div class="kc am"><div class="ka"></div><div class="klbl">PDV sin conteo</div><div class="kval am">22</div><div class="kmeta"><span class="kper">de 198 programados</span></div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Conteo por categoría de producto</div><div class="csub">Unidades verificadas y disponibilidad</div></div></div>
+        <div class="cb"><div class="tw"><table>
+          <thead><tr><th>Categoría</th><th>SKUs</th><th>PDV con stock</th><th>% Disponibilidad</th><th>Quiebres</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pan de molde</strong></td><td>8</td><td>186</td><td><span style="color:var(--gr);font-weight:600">93.9%</span></td><td>1</td><td><span class="badge gr">Verde</span></td></tr>
+            <tr><td><strong>Pan dulce / bollería</strong></td><td>12</td><td>179</td><td><span style="color:var(--gr);font-weight:600">90.4%</span></td><td>2</td><td><span class="badge gr">Verde</span></td></tr>
+            <tr><td><strong>Pastelería empacada</strong></td><td>9</td><td>168</td><td><span style="color:var(--am);font-weight:600">84.8%</span></td><td>0</td><td><span class="badge am">Amarillo</span></td></tr>
+            <tr><td><strong>Galletas</strong></td><td>15</td><td>162</td><td><span style="color:var(--am);font-weight:600">81.8%</span></td><td>1</td><td><span class="badge am">Amarillo</span></td></tr>
+            <tr><td><strong>Snacks salados</strong></td><td>7</td><td>141</td><td><span style="color:var(--am);font-weight:600">71.2%</span></td><td>0</td><td><span class="badge am">Amarillo</span></td></tr>
+            <tr><td><strong>Tortillas / wraps</strong></td><td>4</td><td>108</td><td><span style="color:var(--re);font-weight:600">54.5%</span></td><td>0</td><td><span class="badge re">Rojo</span></td></tr>
+          </tbody>
+        </table></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Alertas de quiebre de stock</div><div class="csub">PDV con stock por debajo del mínimo</div></div></div>
+        <div class="cb" style="padding:0 18px">
+          <div class="alist">
+            <div class="ai"><div class="aico re">⚡</div><div><div class="atxt"><strong>Minimarket Solano — Callao</strong> · Pan de molde agotado (3 SKUs)</div><div class="atime">Reportado por Rosa C. · Hoy 09:30 · Reposición urgente</div></div></div>
+            <div class="ai"><div class="aico re">⚡</div><div><div class="atxt"><strong>Bodega La Esperanza — Lima Norte</strong> · Galletas surtidas sin stock</div><div class="atime">Reportado por Carlos M. · Ayer 16:20 · OT generada</div></div></div>
+            <div class="ai"><div class="aico am">⚠</div><div><div class="atxt"><strong>Tienda Fast S. — San Isidro</strong> · Pan dulce stock bajo (&lt;3 unid.)</div><div class="atime">Reportado por Andrés P. · Ayer 14:45</div></div></div>
+            <div class="ai"><div class="aico am">⚠</div><div><div class="atxt"><strong>Bodega El Paraíso — Surco</strong> · Pastelería empacada stock mínimo</div><div class="atime">Reportado por Lucía R. · Ayer 11:00</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ctitle">Últimos conteos registrados</div><div class="csub">Registro de campo con timestamp y promotor</div></div></div>
+      <div class="cb"><div class="tw"><table>
+        <thead><tr><th>PDV</th><th>Canal</th><th>Promotor</th><th>Fecha / Hora</th><th>SKUs contados</th><th>Quiebres</th><th>Tiempo</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Wong San Borja</strong></td><td>Autoservicio</td><td>Carlos Medina</td><td>Hoy 11:15</td><td>48</td><td>0</td><td>18 min</td><td><span class="badge gr">Completo</span></td></tr>
+          <tr><td><strong>Bodega Flores</strong></td><td>Bodega</td><td>Lucía Ramos</td><td>Hoy 11:42</td><td>32</td><td>0</td><td>14 min</td><td><span class="badge gr">Completo</span></td></tr>
+          <tr><td><strong>Tottus Miraflores</strong></td><td>Autoservicio</td><td>Patricia Vidal</td><td>Hoy 09:55</td><td>55</td><td>1</td><td>22 min</td><td><span class="badge am">Con alerta</span></td></tr>
+          <tr><td><strong>Minimarket Solano</strong></td><td>Minimarket</td><td>Rosa Castillo</td><td>Hoy 09:30</td><td>21</td><td>3</td><td>11 min</td><td><span class="badge re">Quiebre</span></td></tr>
+        </tbody>
+      </table></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     VIEW 7: REPORTES Y KPIs
+═══════════════════════════════════════ -->
+<div id="v-reportes" class="view">
+  <div class="topbar">
+    <div class="topbar-l"><span class="ptitle">Reportes y KPIs</span><span class="psub">Informes automáticos · Semana 13 · Marzo 2026</span></div>
+    <div class="topbar-r">
+      <div class="tabs"><button class="tab active">Semana</button><button class="tab">Mes</button><button class="tab">Trimestre</button></div>
+      <button class="btn btn-p">Generar reporte</button>
+    </div>
+  </div>
+  <div class="ha"><div><h2>Centro de reportería y analítica</h2><p>KPIs de alcance, productividad y ejecución en PDV</p></div><div class="ha-chips"><span class="hchip on">Auto-generado</span><span class="hchip">6 informes activos</span><span class="hchip">Exportable PDF/Excel</span></div></div>
+  <div class="content">
+    <div class="g4" style="margin-bottom:18px">
+      <div class="kc gr"><div class="ka"></div><div class="klbl">Score global semana</div><div class="kval gr">90.9</div><div class="kmeta"><span class="kdelta up">▲ +0.8</span><span class="kper">vs sem. ant.</span></div></div>
+      <div class="kc gr"><div class="ka"></div><div class="klbl">PDV alcanzados</div><div class="kval gr">187</div><div class="kmeta"><span class="kper">de 198 programados</span></div></div>
+      <div class="kc am"><div class="ka"></div><div class="klbl">Promedio implementac.</div><div class="kval am">82.3%</div><div class="kmeta"><span class="kdelta dn">▼ -2.1%</span><span class="kper">vs sem. ant.</span></div></div>
+      <div class="kc bl"><div class="ka"></div><div class="klbl">Horas en campo</div><div class="kval bl">418h</div><div class="kmeta"><span class="kper">total equipo · 22 proms.</span></div></div>
+    </div>
+    <div class="g2" style="margin-bottom:18px">
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">KPIs principales · Semana 13</div><div class="csub">Comparativo vs semana anterior y meta</div></div></div>
+        <div class="cb"><div class="tw"><table>
+          <thead><tr><th>Indicador</th><th>Sem. 12</th><th>Sem. 13</th><th>Meta</th><th>Variación</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cobertura</strong></td><td>95.2%</td><td><strong>96.4%</strong></td><td>95%</td><td><span style="color:var(--gr)">▲ +1.2%</span></td><td><span class="badge gr">✓ Meta cumplida</span></td></tr>
+            <tr><td><strong>Efectividad de visita</strong></td><td>91.3%</td><td><strong>91.8%</strong></td><td>90%</td><td><span style="color:var(--gr)">▲ +0.5%</span></td><td><span class="badge gr">✓ Meta cumplida</span></td></tr>
+            <tr><td><strong>Implementación PDV</strong></td><td>84.4%</td><td><strong>82.3%</strong></td><td>85%</td><td><span style="color:var(--re)">▼ -2.1%</span></td><td><span class="badge re">✗ Bajo meta</span></td></tr>
+            <tr><td><strong>Conteo en tienda</strong></td><td>85.5%</td><td><strong>88.9%</strong></td><td>90%</td><td><span style="color:var(--gr)">▲ +3.4%</span></td><td><span class="badge am">~ Cerca de meta</span></td></tr>
+            <tr><td><strong>Cumplimiento de ruta</strong></td><td>94.1%</td><td><strong>94.1%</strong></td><td>95%</td><td><span style="color:var(--am)">= 0%</span></td><td><span class="badge am">~ Cerca de meta</span></td></tr>
+          </tbody>
+        </table></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="ctitle">Tendencia mensual</div><div class="csub">Semanas 10–13 · Marzo 2026</div></div></div>
+        <div class="cb">
+          <div style="display:flex;gap:10px;margin-bottom:12px">
+            <span style="display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--ts)"><span style="width:10px;height:3px;border-radius:2px;background:var(--gr);display:inline-block"></span>Cobertura</span>
+            <span style="display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--ts)"><span style="width:10px;height:3px;border-radius:2px;background:var(--br);display:inline-block"></span>Implementación</span>
+            <span style="display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--ts)"><span style="width:10px;height:3px;border-radius:2px;background:var(--bb);display:inline-block"></span>Conteo</span>
+          </div>
+          <div style="position:relative;height:130px">
+            <svg viewBox="0 0 360 110" width="100%" height="100%" style="overflow:visible">
+              <line x1="0" y1="22" x2="360" y2="22" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+              <line x1="0" y1="44" x2="360" y2="44" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+              <line x1="0" y1="66" x2="360" y2="66" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+              <line x1="0" y1="88" x2="360" y2="88" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+              <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,50 120,46 240,43 360,28"/>
+              <polyline fill="none" stroke="#E30613" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,66 120,62 240,61 360,72"/>
+              <polyline fill="none" stroke="#003087" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,80 120,75 240,70 360,58"/>
+              <circle cx="360" cy="28" r="4" fill="#10b981"/>
+              <circle cx="360" cy="72" r="4" fill="#E30613"/>
+              <circle cx="360" cy="58" r="4" fill="#003087"/>
+              <text x="0" y="105" font-size="10" fill="#8a94a8" text-anchor="middle">S10</text>
+              <text x="120" y="105" font-size="10" fill="#8a94a8" text-anchor="middle">S11</text>
+              <text x="240" y="105" font-size="10" fill="#8a94a8" text-anchor="middle">S12</text>
+              <text x="360" y="105" font-size="10" fill="#003087" font-weight="600" text-anchor="middle">S13</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ctitle">Informes disponibles para descarga</div><div class="csub">Reportes automáticos generados al cierre de semana</div></div></div>
+      <div class="cb">
+        <div class="rpt-row"><div class="rpt-info"><div class="rpt-icon" style="background:#dbeafe;font-size:18px">📊</div><div><div class="rpt-name">Reporte semanal de cobertura y efectividad — Sem 13</div><div class="rpt-meta">PDF · Generado: 30 Mar 2026 · 2.4 MB</div></div></div><button class="btn btn-o" style="font-size:12px;padding:6px 12px">Descargar PDF</button></div>
+        <div class="rpt-row"><div class="rpt-info"><div class="rpt-icon" style="background:#d1fae5;font-size:18px">📋</div><div><div class="rpt-name">Semáforo de implementación por promotor — Sem 13</div><div class="rpt-meta">Excel · Generado: 30 Mar 2026 · 1.1 MB</div></div></div><button class="btn btn-o" style="font-size:12px;padding:6px 12px">Descargar Excel</button></div>
+        <div class="rpt-row"><div class="rpt-info"><div class="rpt-icon" style="background:#fef3c7;font-size:18px">🗺️</div><div><div class="rpt-name">Informe de rutas y GPS — Sem 13</div><div class="rpt-meta">PDF · Generado: 30 Mar 2026 · 3.8 MB</div></div></div><button class="btn btn-o" style="font-size:12px;padding:6px 12px">Descargar PDF</button></div>
+        <div class="rpt-row"><div class="rpt-info"><div class="rpt-icon" style="background:#fce7f3;font-size:18px">📦</div><div><div class="rpt-name">Reporte de conteo en tienda y quiebres — Sem 13</div><div class="rpt-meta">Excel · Generado: 30 Mar 2026 · 0.9 MB</div></div></div><button class="btn btn-o" style="font-size:12px;padding:6px 12px">Descargar Excel</button></div>
+        <div class="rpt-row"><div class="rpt-info"><div class="rpt-icon" style="background:#ede9fe;font-size:18px">👥</div><div><div class="rpt-name">Ranking de productividad del equipo — Sem 13</div><div class="rpt-meta">PDF · Generado: 30 Mar 2026 · 1.7 MB</div></div></div><button class="btn btn-o" style="font-size:12px;padding:6px 12px">Descargar PDF</button></div>
+        <div class="rpt-row"><div class="rpt-info"><div class="rpt-icon" style="background:#fee2e2;font-size:18px">⚠️</div><div><div class="rpt-name">Reporte de no efectividades e incidencias — Sem 13</div><div class="rpt-meta">Excel · Generado: 30 Mar 2026 · 0.7 MB</div></div></div><button class="btn btn-o" style="font-size:12px;padding:6px 12px">Descargar Excel</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     VIEW 8: CONFIGURACIÓN
+═══════════════════════════════════════ -->
+<div id="v-config" class="view">
+  <div class="topbar">
+    <div class="topbar-l"><span class="ptitle">Configuración</span><span class="psub">Parámetros del sistema y preferencias de la plataforma</span></div>
+    <div class="topbar-r"><button class="btn btn-p">Guardar cambios</button></div>
+  </div>
+  <div class="ha"><div><h2>Configuración de la plataforma</h2><p>Usuarios, metas, canales, notificaciones y alertas</p></div><div class="ha-chips"><span class="hchip on">Admin</span><span class="hchip">v1.0 · Bimbo Perú</span></div></div>
+  <div class="content">
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><div class="ctitle">Metas de KPIs</div></div>
+        <div class="cb">
+          <div class="fgroup"><label class="flabel">Cobertura mínima (%)</label><input class="finput" type="number" value="95"/></div>
+          <div class="fgroup"><label class="flabel">Efectividad mínima (%)</label><input class="finput" type="number" value="90"/></div>
+          <div class="fgroup"><label class="flabel">Implementación mínima (%)</label><input class="finput" type="number" value="85"/></div>
+          <div class="fgroup"><label class="flabel">Conteo en tienda mínimo (%)</label><input class="finput" type="number" value="90"/></div>
+          <div class="fgroup"><label class="flabel">Cumplimiento de ruta mínimo (%)</label><input class="finput" type="number" value="95"/></div>
+          <button class="btn btn-p" style="width:100%">Actualizar metas</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ctitle">Alertas automáticas</div></div>
+        <div class="cb">
+          <div class="fgroup"><label class="flabel">Desvío GPS (metros)</label><input class="finput" type="number" value="500"/></div>
+          <div class="fgroup"><label class="flabel">Pausa máxima permitida (min)</label><input class="finput" type="number" value="30"/></div>
+          <div class="fgroup"><label class="flabel">Semanas consecutivas bajo meta para alerta</label><input class="finput" type="number" value="2"/></div>
+          <div class="fgroup"><label class="flabel">Correo de notificaciones</label><input class="finput" type="email" value="gerencia@bimbo.com.pe"/></div>
+          <div class="fgroup"><label class="flabel">Frecuencia de reportes automáticos</label>
+            <select class="finput"><option>Semanal (viernes al cierre)</option><option>Quincenal</option><option>Mensual</option></select>
+          </div>
+          <button class="btn btn-p" style="width:100%">Guardar alertas</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ctitle">Gestión de usuarios</div><div class="csub">Accesos y roles de la plataforma</div></div><button class="btn btn-o" style="font-size:11.5px;padding:5px 11px">+ Nuevo usuario</button></div>
+      <div class="cb"><div class="tw"><table>
+        <thead><tr><th>Usuario</th><th>Rol</th><th>Ciudad</th><th>Último acceso</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gerente Nacional</strong><div style="font-size:11px;color:var(--tm)">gerencia@bimbo.com.pe</div></td><td><span class="badge bl">Admin</span></td><td>Lima (todas)</td><td>Hoy 12:30</td><td><span class="badge gr">Activo</span></td></tr>
+          <tr><td><strong>José Mariños</strong><div style="font-size:11px;color:var(--tm)">j.marinos@bimbo.com.pe</div></td><td><span class="badge gy">Supervisor</span></td><td>Lima / Arequipa</td><td>Hoy 09:15</td><td><span class="badge gr">Activo</span></td></tr>
+          <tr><td><strong>Roxana Hidalgo</strong><div style="font-size:11px;color:var(--tm)">r.hidalgo@bimbo.com.pe</div></td><td><span class="badge gy">Supervisor</span></td><td>Lima Centro / Sur</td><td>Hoy 10:42</td><td><span class="badge gr">Activo</span></td></tr>
+          <tr><td><strong>Analista de datos</strong><div style="font-size:11px;color:var(--tm)">datos@bimbo.com.pe</div></td><td><span class="badge" style="background:#fdf4ff;color:#7e22ce">Analista</span></td><td>Lima</td><td>Ayer 16:00</td><td><span class="badge gr">Activo</span></td></tr>
+        </tbody>
+      </table></div></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+const navBtns = document.querySelectorAll('.ni[data-view]');
+navBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    navBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    const target = document.getElementById('v-' + btn.dataset.view);
+    if (target) target.classList.add('active');
+    window.scrollTo(0,0);
+  });
+});
+
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    t.closest('.tabs').querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+  });
+});
+
+document.querySelectorAll('.chip').forEach(c => {
+  c.addEventListener('click', () => {
+    c.closest('.chipbar').querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+    c.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
